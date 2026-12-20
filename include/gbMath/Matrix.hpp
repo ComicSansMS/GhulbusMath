@@ -129,6 +129,18 @@ public:
         return m[r * N + c];
     }
 
+#ifdef __cpp_multidimensional_subscript
+    [[nodiscard]] constexpr T& operator[](std::size_t r, std::size_t c)
+    {
+        return m[r * N + c];
+    }
+
+    [[nodiscard]] constexpr T const& operator[](std::size_t r, std::size_t c) const
+    {
+        return m[r * N + c];
+    }
+#endif
+
     [[nodiscard]] constexpr Vector<T, N> row(std::size_t idx) const
     {
         Vector<T, N> ret(doNotInitialize);

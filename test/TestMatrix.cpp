@@ -228,7 +228,7 @@ TEST_CASE("Matrix")
         CHECK(m(0, 0) == 55.f);
     }
 
-    SECTION("Multi-dimensional index")
+    SECTION("Multi-dimensional index const")
     {
         Matrix<float, 2, 3> const m_const( 1.f, 2.f, 3.f,
                                            4.f, 5.f, 6.f);
@@ -239,6 +239,35 @@ TEST_CASE("Matrix")
         CHECK(m_const(1, 1) == 5.f);
         CHECK(m_const(1, 2) == 6.f);
     }
+
+#ifdef __cpp_multidimensional_subscript
+    SECTION("Multi-dimensional array subscript")
+    {
+        Matrix<float, 2, 3> m(1.f, 2.f, 3.f,
+            4.f, 5.f, 6.f);
+        CHECK(m[0, 0] == 1.f);
+        CHECK(m[0, 1] == 2.f);
+        CHECK(m[0, 2] == 3.f);
+        CHECK(m[1, 0] == 4.f);
+        CHECK(m[1, 1] == 5.f);
+        CHECK(m[1, 2] == 6.f);
+
+        m[0, 0] = 55.f;
+        CHECK(m[0, 0] == 55.f);
+    }
+
+    SECTION("Multi-dimensional array subscript const")
+    {
+        Matrix<float, 2, 3> const m_const(1.f, 2.f, 3.f,
+            4.f, 5.f, 6.f);
+        CHECK(m_const[0, 0] == 1.f);
+        CHECK(m_const[0, 1] == 2.f);
+        CHECK(m_const[0, 2] == 3.f);
+        CHECK(m_const[1, 0] == 4.f);
+        CHECK(m_const[1, 1] == 5.f);
+        CHECK(m_const[1, 2] == 6.f);
+    }
+#endif
 
     SECTION("Less-than comparison (lexicographic order)")
     {
