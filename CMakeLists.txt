@@ -176,6 +176,9 @@ if(GB_BUILD_TESTS)
         FILES
         ${GB_MATH_TEST_DIR}/test_utils/MultiplicationOrderAwareOperand.hpp
     )
+    target_compile_options(gbMath_Test PRIVATE
+        $<$<OR:$<CXX_COMPILER_ID:AppleClang>,$<CXX_COMPILER_ID:Clang>>:-ffp-model=strict>)
+    target_compile_options(gbMath_Test PRIVATE $<$<CXX_COMPILER_ID:GNU>:-fno-fast-math -ffp-contract=off>)
     target_link_libraries(gbMath_Test gbMath Catch2)
     add_test(NAME TestMath COMMAND gbMath_Test)
     if(GB_RUN_TESTS_AFTER_BUILD)
