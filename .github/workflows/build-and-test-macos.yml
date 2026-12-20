@@ -19,7 +19,7 @@ jobs:
       CC: ${{ matrix.config.cc }}
       CXX: ${{ matrix.config.cxx }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - run: echo "🏃‍♂️ Running job ${{ matrix.config.name }} (${{matrix.build_type}})."
       - name: 📦 Install dependencies
         run: brew install ninja doxygen graphviz

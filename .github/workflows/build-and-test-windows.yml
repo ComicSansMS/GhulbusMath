@@ -21,7 +21,7 @@ jobs:
       CXX: ${{ matrix.config.cxx }}
       VCPKG_DEFAULT_TRIPLET: x64-windows
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - run: echo "🏃‍♂️ Running job ${{ matrix.config.name }} (${{matrix.build_type}})."
       - name: 👷‍♂️ Build
         run: |

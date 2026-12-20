@@ -12,14 +12,14 @@ jobs:
         - {
             name: "Ubuntu Latest gcc",
             os: ubuntu-latest,
-            cc: gcc-14,
-            cxx: g++-14,
+            cc: gcc-15,
+            cxx: g++-15,
           }
         - {
             name: "Ubuntu Latest clang",
             os: ubuntu-latest,
-            cc: clang-18,
-            cxx: clang++-18,
+            cc: clang-22,
+            cxx: clang++-22,
             cxxflags: -stdlib=libc++,
             packages: libc++-dev libc++abi-dev
           }
@@ -28,7 +28,7 @@ jobs:
       CXX: ${{ matrix.config.cxx }}
       CXXFLAGS: ${{ matrix.config.cxxflags }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - run: echo "🏃‍♂️ Running job ${{ matrix.config.name }} (${{matrix.build_type}})."
       - name: 📦 Install dependencies
         run: sudo apt-get install -y ninja-build doxygen graphviz mscgen ${{matrix.config.packages}}
